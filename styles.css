@@ -1,0 +1,28 @@
+<style>
+    /* Custom scrollbar for a cleaner look */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 10px;
+    }
+
+    /* Smooth transitions for section switching */
+    .section {
+        transition: opacity 0.3s ease-in-out;
+    }
+    
+    .hidden {
+        display: none !important;
+    }
+
+    /* Active nav link style */
+    .nav-active {
+        color: #1d4ed8;
+        border-bottom: 2px solid #1d4ed8;
+    }
+</style>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiambu Dairy Cooperative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-700">Kiambu Dairy Cooperative</h1>
+<section class="py-12 px-6 bg-white rounded-xl shadow-sm border border-gray-100 mt-8">
+    
+
+
+    <p class="text-2xl text-gray-600 leading-relaxed max-w-3xl">
+        <br>
+        Kiambu Dairy Cooperative is a farmer society in Kiambu County formed to 
+        <span class="text-blue-600 font-semibold">market produce</span>, 
+        provide access to <span class="text-blue-600 font-semibold">loans</span>, 
+        and maintain digital <span class="text-blue-600 font-semibold">production records</span>.
+    </br>
+    </p>
+
+</section>            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <button onclick="showSection('marketplace')" class="hover:text-blue-600">Marketplace</button>
+                <button onclick="showSection('records')" class="hover:text-blue-600">Milk Records</button>
+                <button onclick="showSection('loans')" class="hover:text-blue-600">Loan Tracker</button>
+            </div>
+            <div class="text-sm font-semibold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Member: Soni Mwangi</div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <section id="marketplace-section" class="section">
+            <div class="flex justify-between items-end mb-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800">Digital Marketplace</h2>
+                    <p class="text-gray-500">Direct connectivity between farmers and buyers </p>
+                </div>
+            </div>
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                </div>
+        </section>
+
+        <section id="records-section" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Centralized Record-Keeping</h2>
+            <p class="text-gray-500 mb-6">Track daily milk production and livestock health [cite: 71, 97]</p>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border mb-8">
+                <h4 class="font-bold mb-4 text-lg">Log Daily Yield</h4>
+                <form id="milk-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="date" id="milk-date" required class="border p-2 rounded">
+                    <input type="number" id="milk-amount" placeholder="Litres (L)" required class="border p-2 rounded">
+                    <select id="cow-id" class="border p-2 rounded">
+                        <option>Cow: Friesian-01</option>
+                        <option>Cow: Ayrshire-05</option>
+                    </select>
+                    <button type="submit" class="bg-green-600 text-white font-bold py-2 rounded hover:bg-green-700 transition">Save Record</button>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100 border-b">
+                        <tr>
+                            <th class="p-4">Date</th>
+                            <th class="p-4">Cow ID</th>
+                            <th class="p-4">Amount (L)</th>
+                            <th class="p-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="loans-section" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Financial Management</h2>
+            <p class="text-gray-500 mb-6">Automated loan tracking and repayments [cite: 67, 150]</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                    <p class="text-sm text-gray-500 uppercase font-bold">Total Savings</p>
+                    <p class="text-2xl font-bold">Ksh 45,000</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-red-500 shadow-sm">
+                    <p class="text-sm text-gray-500 uppercase font-bold">Outstanding Loan</p>
+                    <p class="text-2xl font-bold text-red-600">Ksh 12,500</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm">
+                    <p class="text-sm text-gray-500 uppercase font-bold">Next Repayment</p>
+                    <p class="text-2xl font-bold">April 15, 2025</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // DATA MODEL [cite: 188]
+        const products = [
+            { id: 1, name: "Fresh Whole Milk", farmer: "Mwara Farm", price: 70, unit: "Litre", img: "data:image/jpeg;base64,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" },
+            { id: 2, name: "Greek Yogurt", farmer: "Kiambu Central", price: 150, unit: "500g", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" },
+            { id: 3, name: "Premium Ghee", farmer: "Highland Dairy", price: 800, unit: "kg", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVOBJ_TqJVtgPUE27y5ib44ShvA5BTeMtPPw&s" }
+        ];
+
+        let milkRecords = [
+            { date: '2025-03-10', cow: 'Friesian-01', amount: 12, status: 'Approved' },
+            { date: '2025-03-09', cow: 'Ayrshire-05', amount: 8, status: 'Approved' }
+        ];
+
+        // UI NAVIGATION
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+        }
+
+        // RENDER MARKETPLACE [cite: 115]
+        function renderMarketplace() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden hover:shadow-md transition">
+                    <img src="${p.img}" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold">${p.name}</h4>
+                        <p class="text-sm text-gray-500 italic">Supplier: ${p.farmer}</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-lg font-bold text-green-700">Ksh ${p.price} / ${p.unit}</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // RENDER RECORDS [cite: 99, 113]
+        function renderRecords() {
+            const tbody = document.getElementById('records-table-body');
+            tbody.innerHTML = milkRecords.map(r => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-4 font-medium">${r.date}</td>
+                    <td class="p-4 text-gray-600">${r.cow}</td>
+                    <td class="p-4 font-bold text-blue-600">${r.amount} L</td>
+                    <td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">${r.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // HANDLE NEW RECORD [cite: 188]
+        document.getElementById('milk-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newRecord = {
+                amount: document.getElementById('milk-amount').value,
+                cow: document.getElementById('cow-id').value,
+                status: 'Pending'
+            };
+            milkRecords.unshift(newRecord);
+            renderRecords();
+            e.target.reset();
+            alert("Record Saved Successfully!");
+        });
+
+        // INITIALIZE
+        renderMarketplace();
+        renderRecords();
+    </script>
+</body>
+</html>
